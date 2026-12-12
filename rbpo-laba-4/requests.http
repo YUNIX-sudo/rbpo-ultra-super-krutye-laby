@@ -24,31 +24,34 @@ Accept: application/json
 
 ### 2.1 Ошибка регистрации: Слишком простой пароль (Ожидается 400 Bad Request)
 POST {{baseUrl}}/api/auth/register
+X-XSRF-TOKEN: {{csrf_token}}
 Content-Type: application/json
 
 {
-  "name": "Новичок",
+  "name": "yunix",
   "email": "weak@yunix.software",
   "password": "123"
 }
 
 ### 2.2 Успешная регистрация нового волонтера (Ожидается 201 Created)
 POST {{baseUrl}}/api/auth/register
+X-XSRF-TOKEN: {{csrf_token}}
 Content-Type: application/json
 
 {
-  "name": "Дмитрий Волонтеров",
-  "email": "dmitry@yunix.software",
+  "name": "yunix",
+  "email": "yu@yunix.software",
   "password": "SecurePassword123!"
 }
 
 ### 2.3 Ошибка регистрации: Дубликат email (Ожидается 400 Bad Request)
 POST {{baseUrl}}/api/auth/register
+X-XSRF-TOKEN: {{csrf_token}}
 Content-Type: application/json
 
 {
   "name": "Дмитрий Клон",
-  "email": "dmitry@yunix.software",
+  "email": "yu@yunix.software",
   "password": "SecurePassword123!"
 }
 
