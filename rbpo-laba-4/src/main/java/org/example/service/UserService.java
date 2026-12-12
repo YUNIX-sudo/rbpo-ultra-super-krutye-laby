@@ -44,7 +44,7 @@ public class UserService {
             user.setRole("VOLUNTEER");
         }
         if (user.getPassword() == null || user.getPassword().isBlank()) {
-            user.setPassword("$2a$10$3WK2KR5bfzYnoDl2U3AO9u/2P2aARxoibwkKYFPHMHfMCfQQfhr/e");
+            throw new BadRequestException("Password is required");
         }
         if (user.getIsActive() == null) {
             user.setIsActive(1);
@@ -73,6 +73,9 @@ public class UserService {
             existing.setRole(patch.getRole());
         }
 
+        if (patch.getPassword() != null) {
+            existing.setPassword(patch.getPassword());
+        }
         return userRepository.save(existing);
     }
 
