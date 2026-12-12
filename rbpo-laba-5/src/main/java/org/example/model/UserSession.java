@@ -35,6 +35,12 @@ public class UserSession {
     @Column(name = "status", nullable = false)
     private SessionStatus status;
 
+    @Column(name = "family_id")
+    private UUID familyId;
+
+    public UUID getFamilyId() { return familyId; }
+    public void setFamilyId(UUID familyId) { this.familyId = familyId; }
+
     public UserSession() {
     }
 

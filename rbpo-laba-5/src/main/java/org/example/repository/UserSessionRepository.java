@@ -16,6 +16,11 @@ import java.util.UUID;
 public interface UserSessionRepository extends JpaRepository<UserSession, UUID> {
 
     Optional<UserSession> findByRefreshToken(String refreshToken);
+    Optional<UserSession> findByAccessTokenAndStatus(String accessToken, SessionStatus status);
+
+    @org.springframework.data.jpa.repository.Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("UPDATE UserSession s SET s.status = org.example.model.SessionStatus.REVOKED WHERE s.familyId = :familyId OR s.id = :familyId")
+    int revokeFamily(@Param("familyId") UUID familyId);
 
     Optional<UserSession> findByRefreshTokenAndStatus(String refreshToken, SessionStatus status);
 

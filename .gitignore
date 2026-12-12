@@ -1,3 +1,16 @@
 theory/
 .DS_Store
 
+
+# Local credentials and private cryptographic material
+.env
+.env.*
+!.env.example
+!*.env.example
+http-client.private.env.json
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore

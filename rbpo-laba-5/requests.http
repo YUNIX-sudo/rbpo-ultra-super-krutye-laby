@@ -192,3 +192,32 @@ Authorization: Bearer {{access_token_1}}
 ###
 POST {{baseUrl}}/api/users/3/deactivate
 Authorization: Bearer {{access_token_1}}
+
+### Войти заново перед logout: повтор старого refresh выше отозвал прежнюю цепочку
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "dodik1@yunix.software",
+  "password": "password123",
+  "deviceId": "logout-demo"
+}
+
+> {%
+    client.global.set("logout_access", response.body.accessToken);
+    client.global.set("logout_refresh", response.body.refreshToken);
+%}
+
+### Отзыв текущей пары (204)
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{logout_access}}
+
+### Отозванный access больше не работает (401)
+GET {{baseUrl}}/api/users
+Authorization: Bearer {{logout_access}}
+
+### Отозванный refresh больше не работает (401)
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{"refreshToken": "{{logout_refresh}}"}

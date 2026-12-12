@@ -43,6 +43,7 @@ public class UserSessionService {
         String normalizedDeviceId = (deviceId != null && !deviceId.isBlank()) ? deviceId.trim() : null;
 
         UserSession session = new UserSession();
+        session.setFamilyId(java.util.UUID.randomUUID());
         session.setUsername(user.getEmail());
         session.setDeviceId(normalizedDeviceId);
         session.setAccessToken(accessToken);
@@ -53,6 +54,18 @@ public class UserSessionService {
 
         userSessionRepository.save(session);
         return new TokenResponse(accessToken, refreshToken);
+    }
+
+    @Transactional
+    public void logout(String accessToken) {
+        UserSession session = userSessionRepository.findByAccessTokenAndStatus(accessToken, SessionStatus.ACTIVE)
+                .orElseThrow(() -> new UnauthorizedException("Active session not found"));
+        userSessionRepository.revokeFamily(session.getFamilyId() != null ? session.getFamilyId() : session.getId());
+    }
+
+    public boolean isAccessTokenActive(String accessToken) {
+        return userSessionRepository.findByAccessTokenAndStatus(accessToken, SessionStatus.ACTIVE)
+                .filter(s -> s.getAccessTokenExpiry().isAfter(Instant.now())).isPresent();
     }
 
     @Transactional(noRollbackFor = {UnauthorizedException.class})
@@ -85,8 +98,7 @@ public class UserSessionService {
 
         if (session.getStatus() == SessionStatus.USED) {
             if (session.getRefreshTokenExpiry().isAfter(Instant.now())) {
-                session.setStatus(SessionStatus.REVOKED);
-                userSessionRepository.saveAndFlush(session);
+                userSessionRepository.revokeFamily(session.getFamilyId() != null ? session.getFamilyId() : session.getId());
             }
             throw new UnauthorizedException("Session has already been used");
         }
@@ -121,6 +133,7 @@ public class UserSessionService {
         String newRefreshToken = jwtService.generateRefreshToken(user.getEmail(), now, refreshExpiry);
 
         UserSession newSession = new UserSession();
+        newSession.setFamilyId(session.getFamilyId() != null ? session.getFamilyId() : session.getId());
         newSession.setUsername(session.getUsername());
         newSession.setDeviceId(session.getDeviceId());
         newSession.setAccessToken(newAccessToken);

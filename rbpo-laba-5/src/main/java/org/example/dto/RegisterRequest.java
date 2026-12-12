@@ -18,6 +18,7 @@ public class RegisterRequest {
     @NotBlank(message = "Password is required")
     @Size(min = 6, message = "Password must be at least 6 characters long")
     @JsonAlias({"pass"})
+    @jakarta.validation.constraints.Size(max = 72, message = "Password must not exceed 72 characters")
     private String password;
 
     @JsonAlias({"device_id", "device"})

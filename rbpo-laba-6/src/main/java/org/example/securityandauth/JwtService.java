@@ -24,6 +24,11 @@ public class JwtService {
     @Value("${jwt.refresh-token-expiration-seconds:604800}")
     private long refreshExpirationSeconds;
 
+    @jakarta.annotation.PostConstruct
+    void validateConfiguration() {
+        getSigningKey(); // Fail at startup if the required signing secret is absent or too short.
+    }
+
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
     }
