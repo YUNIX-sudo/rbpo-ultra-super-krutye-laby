@@ -6,11 +6,14 @@ import org.example.model.VolunteerCampaign;
 import org.example.repository.UserRepository;
 import org.example.repository.VolunteerCampaignRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@Transactional
 public class VolunteerCampaignService {
 
     private final VolunteerCampaignRepository campaignRepository;
@@ -64,7 +67,7 @@ public class VolunteerCampaignService {
     public VolunteerCampaign finishCampaign(Long campaignId) {
         var campaign = getById(campaignId);
         campaign.setStatus("FINISHED");
-        // Логика: при завершении кампании можно также менять статус задач, но JPA связи это покроют при необходимости
+        campaign.setEndDate(LocalDate.now());
         return campaignRepository.save(campaign);
     }
 

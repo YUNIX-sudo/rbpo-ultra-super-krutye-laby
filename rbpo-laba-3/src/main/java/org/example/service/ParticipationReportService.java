@@ -6,11 +6,13 @@ import org.example.model.ParticipationReport;
 import org.example.repository.ParticipationReportRepository;
 import org.example.repository.VolunteerResponseRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
+@Transactional
 public class ParticipationReportService {
 
     private final ParticipationReportRepository reportRepository;

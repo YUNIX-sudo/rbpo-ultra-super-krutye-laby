@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+target/
+.idea/
+skills/
+*.key
+*.pem
+*.p12
+*.pfx
