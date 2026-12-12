@@ -3,6 +3,8 @@ package org.example.dto;
 public class UserRequest {
     private String name;
     private String email;
+    @jakarta.validation.constraints.Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$", message = "Password must contain uppercase, lowercase, digit and special character and be at least 8 characters")
+    @jakarta.validation.constraints.Size(max = 72, message = "Password must not exceed 72 characters")
     private String password;
     private String role;
 

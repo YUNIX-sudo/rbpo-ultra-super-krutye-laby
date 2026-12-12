@@ -29,8 +29,8 @@ public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
         Map<String, Object> body = new HashMap<>();
         body.put("status", HttpStatus.FORBIDDEN.value());
-        body.put("error", "Э");
-        body.put("message", "доступ запрещен, дядь");
+        body.put("error", "Forbidden");
+        body.put("message", "доступ запрещен");
         body.put("timestamp", LocalDateTime.now().toString());
 
         response.getWriter().write(objectMapper.writeValueAsString(body));

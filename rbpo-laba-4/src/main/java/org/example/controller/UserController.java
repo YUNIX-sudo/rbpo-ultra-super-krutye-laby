@@ -41,7 +41,10 @@ public class UserController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @PreAuthorize("hasRole('COORDINATOR')")
-    public UserDto create(@RequestBody UserRequest request) {
+    public UserDto create(@jakarta.validation.Valid @RequestBody UserRequest request) {
+        if (request.getPassword() == null || request.getPassword().isBlank()) {
+            throw new org.example.exception.BadRequestException("Password is required");
+        }
         User user = new User();
         user.setName(request.getName());
         user.setEmail(request.getEmail());
@@ -56,7 +59,13 @@ public class UserController {
 
     @PatchMapping("/{id}")
     @PreAuthorize("hasRole('COORDINATOR') or (isAuthenticated() and @userRepository.findById(#id).orElse(new org.example.model.User()).email == authentication.name)")
-    public UserDto update(@PathVariable Long id, @RequestBody UserRequest request) {
+    public UserDto update(@PathVariable Long id, @jakarta.validation.Valid @RequestBody UserRequest request) {
+        boolean coordinator = org.springframework.security.core.context.SecurityContextHolder.getContext()
+                .getAuthentication().getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_COORDINATOR"));
+        if (request.getRole() != null && !coordinator) {
+            throw new org.springframework.security.access.AccessDeniedException("Only coordinators may change roles");
+        }
         User patch = new User();
         patch.setName(request.getName());
         patch.setEmail(request.getEmail());

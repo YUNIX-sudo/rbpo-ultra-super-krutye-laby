@@ -18,6 +18,7 @@ public class RegisterRequest {
             regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
             message = "Password must be at least 8 characters long and contain uppercase letter, lowercase letter, digit, and special character (@$!%*?&)"
     )
+    @jakarta.validation.constraints.Size(max = 72, message = "Password must not exceed 72 characters")
     private String password;
 
     public RegisterRequest() {
